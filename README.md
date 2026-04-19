@@ -1,79 +1,59 @@
 # Colorful Notes
 
-Product specification and architecture: **[docs/SPEC.md](docs/SPEC.md)**.
+A small, **local-first** note-taking app for the browser: write notes in **Markdown**, organize with **color-coded tags**, and tune **light/dark** themes and **accent** colors. Data stays in your browser (`localStorage`)—no account required.
+
+![Colorful Notes — sidebar with tags, search, and editor with Markdown](docs/screenshot.png)
 
 ---
 
-# React + TypeScript + Vite
+## Features
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+- **Markdown** — Edit in a textarea with an optional **Preview** mode (`react-markdown`).
+- **Tags** — Create labels with colors from a fixed palette; chips on notes and a **filter bar** to narrow the list.
+- **Search** — Filter notes by title and body text.
+- **Theme** — **Light** / **Dark** and a choice of **accent** swatches (CSS variables).
+- **CRUD** — Create, edit, and delete notes; list sorted by **most recently updated** first.
+- **Persistence** — State is saved locally; survives refresh until you clear site data.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Quick start
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open the URL Vite prints (usually `http://localhost:5173`).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command        | Description              |
+|----------------|--------------------------|
+| `npm run dev`  | Dev server with HMR      |
+| `npm run build`| Production build → `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run test` | Run Vitest               |
+| `npm run lint` | ESLint                   |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+
+## Stack
+
+React 19, TypeScript, Vite 8, Vitest, React Testing Library, ESLint.
+
+---
+
+## Docs
+
+- **[Product specification](docs/SPEC.md)** — MVP scope, data model, folder layout, and smoke checklist.
+
+---
+
+## Deploy
+
+`npm run build` outputs static assets in `dist/`. Host on [GitHub Pages](https://pages.github.com/), [Netlify](https://www.netlify.com/), [Vercel](https://vercel.com/), or any static file host. No backend is required for the default setup.
+
+---
+
+## License
+
+No license file is included yet. Add a `LICENSE` if you want others to reuse the code under clear terms.
